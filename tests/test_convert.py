@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """Test for convert.py."""
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
 import PIL.Image
 import gaaqoo.convert
 
@@ -97,6 +102,21 @@ class TestConvert(unittest.TestCase):
         expected = ''
         actual = gaaqoo.convert._exif_datetime_to_text(exif_datetime)
         self.assertEqual(actual, expected)
+
+    def test_overlay_datetime_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = yaml.safe_load(Path('conf/default.yml').read_text())
+            config.update(SRC_DIR='tests/images', DST_DIR=tmp,
+                          DATETIME_FORMAT='%d-%m-%Y %H:%M:%S')
+            config_file = Path(tmp) / 'test.yml'
+            config_file.write_text(yaml.safe_dump(config))
+
+            with patch('gaaqoo.convert._overlay_text') as overlay:
+                gaaqoo.convert.main(config_file)
+            self.assertEqual(overlay.call_args.args[1], '01-03-2015 12:11:38')
+
+    def test__exif_datetime_to_text__invalid_date(self):
+        self.assertEqual(gaaqoo.convert._exif_datetime_to_text('2025:02:30 00:00:00'), '')
 
     def test__hash(self):
         filepath = './tests/images/IMG_20150301_121137.jpg'

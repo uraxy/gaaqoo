@@ -8,3 +8,4 @@ EXCLUDE: ['_EXCLUDE_', '_NG_']
 DST_IMG_SIZE: [800, 480]
 FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
 FONT_SIZE: 30
+DATETIME_FORMAT: '%Y/%m/%d %H:%M'
