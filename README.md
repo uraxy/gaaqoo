@@ -54,7 +54,14 @@ EXCLUDE: ['_EXCLUDE_', '_NG_']
 DST_IMG_SIZE: [800, 480]
 FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
 FONT_SIZE: 30
+DATETIME_FORMAT: '%Y/%m/%d %H:%M'
 ```
+
+`DATETIME_FORMAT` is optional and uses Python's `strftime` directives.
+For example, `'%d-%m-%Y %H:%M:%S'` includes seconds. Without this setting,
+the overlay keeps the original format, such as `2016/07/10 17:19`.
+Existing output files are skipped. To try a different format, use a new
+empty destination directory.
 
 
 # Example

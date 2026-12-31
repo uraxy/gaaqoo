@@ -4,6 +4,7 @@ import hashlib
 import os
 import re
 import time
+from datetime import datetime
 from pathlib import Path
 
 import PIL.ExifTags
@@ -150,21 +151,27 @@ def _overlay_text(
 _EXIF_DATETIME_PARSER = re.compile(r'(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})')
 
 
-def _exif_datetime_to_text(exif_datetime):
+_DEFAULT_DATETIME_FORMAT = '%Y/%m/%d %H:%M'
+
+
+def _exif_datetime_to_text(exif_datetime, datetime_format=_DEFAULT_DATETIME_FORMAT):
     """Convert EXIF style DateTime to text for overlay.
 
     Args:
         exif_datetime (str): e.g. '2016:07:10 17:19:53'
+        datetime_format (str): strftime format for the overlay.
 
     Returns:
-        string: e.g. '2016/07/10 17:19'. Seconds is ignored.
+        string: Formatted date and time, or an empty string for invalid EXIF dates.
     """
-    x = _EXIF_DATETIME_PARSER.match(exif_datetime)
-    if x:
-        text = '{}/{}/{} {}:{}'.format(x.group(1), x.group(2), x.group(3), x.group(4), x.group(5))
-    else:
-        text = ''
-    return(text)
+    match = _EXIF_DATETIME_PARSER.match(exif_datetime)
+    if not match:
+        return ''
+    try:
+        taken = datetime(*map(int, match.groups()))
+    except ValueError:
+        return ''
+    return taken.strftime(datetime_format)
 
 
 def _get_filepaths(
@@ -317,7 +324,8 @@ def main(conf_yaml_file):
             img = img.resize(dst_img_size, resample=PIL.Image.LANCZOS)
 
             if dt:
-                _overlay_text(img, _exif_datetime_to_text(dt), conf['FONT'], conf['FONT_SIZE'])
+                text = _exif_datetime_to_text(dt, conf.get('DATETIME_FORMAT', _DEFAULT_DATETIME_FORMAT))
+                _overlay_text(img, text, conf['FONT'], conf['FONT_SIZE'])
 
             # save image
             d = dst_fp.rpartition('/')
