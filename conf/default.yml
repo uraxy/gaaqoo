@@ -6,6 +6,6 @@ SUFFIX: ['.jpg', '.JPG', '.jpeg', '.JPEG']
 # exclude if filepath contains there
 EXCLUDE: ['_EXCLUDE_', '_NG_']
 DST_IMG_SIZE: [800, 480]
-FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+# FONT: /path/to/font.ttf
 FONT_SIZE: 30
 DATETIME_FORMAT: '%Y/%m/%d %H:%M'

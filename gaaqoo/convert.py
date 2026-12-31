@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Convert image files."""
 import hashlib
+import io
 import os
 import re
 import time
 from datetime import datetime
+from importlib.resources import files
 from pathlib import Path
 
 import PIL.ExifTags
@@ -110,17 +112,27 @@ def _get_datetime_original(exif):
 
 
 
+_DEFAULT_FONT = files('gaaqoo') / 'fonts' / 'NotoSans-Regular.ttf'
+
+
+def _load_font(font, font_size):
+    """Load a TrueType font, or the bundled Noto Sans if `font` is None."""
+    if font is None:
+        return PIL.ImageFont.truetype(io.BytesIO(_DEFAULT_FONT.read_bytes()), size=font_size)
+    return PIL.ImageFont.truetype(font=font, size=font_size)
+
+
 def _overlay_text(
         img,
         text,
-        font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+        font=None,
         font_size=30):
     """Overlay text on `Image`.
 
     Args:
         img (PIL.Image): Image, on which text is going to overlayed in place
         text (str): text to overlay
-        font (str): font filepath
+        font (str): font filepath. If None, the bundled Noto Sans is used.
         font_size (int): font size
 
     Returns:
@@ -129,16 +141,13 @@ def _overlay_text(
     if not text:
         return None
     draw = PIL.ImageDraw.Draw(img)
-    draw.font = PIL.ImageFont.truetype(
-        font=font,
-        size=font_size)
+    draw.font = _load_font(font, font_size)
     
     bbox = draw.textbbox((0, 0), text, font=draw.font)
-    txt_width = bbox[2] - bbox[0]
-    txt_height = bbox[3] - bbox[1]
-
-    x = img.width - txt_width - 5
-    y = img.height - txt_height - 5
+    # Place the right and bottom edges of the text 5px inside the image.
+    # The 3px border stays inside it, too.
+    x = img.width - bbox[2] - 5
+    y = img.height - bbox[3] - 5
     # border
     for xx in range(x-3, x+4):
         for yy in range(y-3, y+4):
@@ -325,7 +334,7 @@ def main(conf_yaml_file):
 
             if dt:
                 text = _exif_datetime_to_text(dt, conf.get('DATETIME_FORMAT', _DEFAULT_DATETIME_FORMAT))
-                _overlay_text(img, text, conf['FONT'], conf['FONT_SIZE'])
+                _overlay_text(img, text, conf.get('FONT'), conf['FONT_SIZE'])
 
             # save image
             d = dst_fp.rpartition('/')
