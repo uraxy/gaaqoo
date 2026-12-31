@@ -223,6 +223,9 @@ class TestConvert(unittest.TestCase):
         self.assertIn((0, 0, 0), colors)
         # The rest of the image is unchanged.
         self.assertEqual(img.crop((0, 0, 400, 240)).getcolors(), [(400 * 240, (128, 128, 128))])
+        # The text and its border stay inside the image.
+        self.assertEqual(img.crop((0, 478, 800, 480)).getcolors(), [(800 * 2, (128, 128, 128))])
+        self.assertEqual(img.crop((798, 0, 800, 480)).getcolors(), [(2 * 480, (128, 128, 128))])
 
     def test__overlay_text__font_not_found(self):
         img = PIL.Image.new('RGB', (800, 480))

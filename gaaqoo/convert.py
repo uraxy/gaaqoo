@@ -144,11 +144,10 @@ def _overlay_text(
     draw.font = _load_font(font, font_size)
     
     bbox = draw.textbbox((0, 0), text, font=draw.font)
-    txt_width = bbox[2] - bbox[0]
-    txt_height = bbox[3] - bbox[1]
-
-    x = img.width - txt_width - 5
-    y = img.height - txt_height - 5
+    # Place the right and bottom edges of the text 5px inside the image.
+    # The 3px border stays inside it, too.
+    x = img.width - bbox[2] - 5
+    y = img.height - bbox[3] - 5
     # border
     for xx in range(x-3, x+4):
         for yy in range(y-3, y+4):
