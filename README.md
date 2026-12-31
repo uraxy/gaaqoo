@@ -5,8 +5,8 @@
 
 Convert images into ones suitable for digital photo frames.
 - **Reduce file size to save SD card spaces**: Scale down images to fit just to the screen size of your digital photo frame.
-- **Ajdust orientation**: Rotate images based on EXIF `Orientation`.
-- **Overlay shooting datetime**: Overlay EXIF `DataTimeOriginal`.
+- **Adjust orientation**: Rotate images based on EXIF `Orientation`.
+- **Overlay shooting datetime**: Overlay EXIF `DateTimeOriginal`.
 - **Convert smart**: Detect new or updated images in src directory recursively, and convert those into dst directory.
 
 'gaaqoo' was named after 'gaku' which means 'frame' in Japanese.
@@ -84,12 +84,19 @@ licensed under the SIL Open Font License 1.1 (see `gaaqoo/fonts/OFL.txt`).
 
 
 # Dependencies
-- Pillow (>= 10.0.0)
+- Python (>= 3.11)
+- Pillow (>= 13.0.0)
 - PyYAML (>= 6.0)
 
 
 ----------
 # For developers
+
+## Run the tests
+```shell
+$ uv sync
+$ uv run pytest
+```
 
 ## EXIF orientation example images
 - [exif-orientation-examples](https://github.com/recurser/exif-orientation-examples)
