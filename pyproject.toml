@@ -15,7 +15,6 @@ classifiers = [
     "Environment :: Console",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "License :: OSI Approved :: MIT License",
@@ -26,7 +25,7 @@ dependencies = [
     "Pillow>=10.0.0",
     "PyYAML>=6.0",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.scripts]
 gaaqoo = "gaaqoo.command_line:main"
