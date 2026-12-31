@@ -41,3 +41,8 @@ gaaqoo = ["fonts/*.ttf", "fonts/*.txt", "fonts/*.md"]
 
 [tool.pytest.ini_options]
 addopts = "--verbose"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
