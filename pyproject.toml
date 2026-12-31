@@ -18,6 +18,9 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Multimedia :: Graphics :: Graphics Conversion",
     "Topic :: Utilities",
 ]
@@ -41,3 +44,8 @@ gaaqoo = ["fonts/*.ttf", "fonts/*.txt", "fonts/*.md"]
 
 [tool.pytest.ini_options]
 addopts = "--verbose"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
