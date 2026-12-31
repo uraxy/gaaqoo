@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,14 +10,14 @@ readme = "README.md"
 authors = [
   { name = "uraxy", email = "uraxy123@gmail.com" },
 ]
-license = { text = "MIT" }
+license = "MIT AND OFL-1.1"
+license-files = ["LICENSE.txt", "gaaqoo/fonts/OFL.txt"]
 classifiers = [
     "Environment :: Console",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Multimedia :: Graphics :: Graphics Conversion",
     "Topic :: Utilities",
 ]
@@ -35,6 +35,9 @@ Homepage = "https://github.com/uraxy/gaaqoo"
 
 [tool.setuptools]
 packages = ["gaaqoo"]
+
+[tool.setuptools.package-data]
+gaaqoo = ["fonts/*.ttf", "fonts/*.txt", "fonts/*.md"]
 
 [tool.pytest.ini_options]
 addopts = "--verbose"

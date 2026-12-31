@@ -52,10 +52,13 @@ SUFFIX: ['.jpg', '.JPG', '.jpeg', '.JPEG']
 # exclude if filepath contains there
 EXCLUDE: ['_EXCLUDE_', '_NG_']
 DST_IMG_SIZE: [800, 480]
-FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+# FONT: /path/to/font.ttf
 FONT_SIZE: 30
 DATETIME_FORMAT: '%Y/%m/%d %H:%M'
 ```
+
+`FONT` is optional. Without this setting, the bundled Noto Sans is used.
+To use another TrueType font, set `FONT` to its file path.
 
 `DATETIME_FORMAT` is optional and uses Python's `strftime` directives.
 For example, `'%d-%m-%Y %H:%M:%S'` includes seconds. Without this setting,
@@ -75,6 +78,9 @@ empty destination directory.
 
 # License
 MIT License
+
+The bundled font `gaaqoo/fonts/NotoSans-Regular.ttf` is Noto Sans,
+licensed under the SIL Open Font License 1.1 (see `gaaqoo/fonts/OFL.txt`).
 
 
 # Dependencies

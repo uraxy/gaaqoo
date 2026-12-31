@@ -213,3 +213,21 @@ class TestConvert(unittest.TestCase):
         with PIL.Image.open('./tests/images/IMG_20150301_121137.jpg', 'r') as img:
             actual = gaaqoo.convert._overlay_text(img, text)
         self.assertEqual(actual, expected)  # always None
+
+    def test__overlay_text__default_font(self):
+        img = PIL.Image.new('RGB', (800, 480), (128, 128, 128))
+        gaaqoo.convert._overlay_text(img, '2015/03/01 12:11')
+        # Text (white) and its border (black) are drawn at the bottom right.
+        colors = {c for _, c in img.crop((400, 400, 800, 480)).getcolors(maxcolors=800 * 480)}
+        self.assertIn((255, 255, 255), colors)
+        self.assertIn((0, 0, 0), colors)
+        # The rest of the image is unchanged.
+        self.assertEqual(img.crop((0, 0, 400, 240)).getcolors(), [(400 * 240, (128, 128, 128))])
+
+    def test__overlay_text__font_not_found(self):
+        img = PIL.Image.new('RGB', (800, 480))
+        with self.assertRaises(OSError):
+            gaaqoo.convert._overlay_text(img, 'text', font='/nonexistent/font.ttf')
+
+    def test__default_font__is_packaged(self):
+        self.assertTrue(gaaqoo.convert._DEFAULT_FONT.is_file())
