@@ -1,20 +1,20 @@
 # gaaqoo
 
-[![PyPI version](https://badge.fury.io/py/gaaqoo.svg)](https://badge.fury.io/py/gaaqoo)
+[![PyPI version](https://img.shields.io/pypi/v/gaaqoo)](https://pypi.org/project/gaaqoo/)
 [![Test](https://github.com/uraxy/gaaqoo/actions/workflows/test.yml/badge.svg)](https://github.com/uraxy/gaaqoo/actions/workflows/test.yml)
 
 Convert images into ones suitable for digital photo frames.
-- **Reduce file size to save SD card spaces**: Scale down images to fit just to the screen size of your digital photo frame.
+- **Reduce file size to save SD card space**: Resize images to fit the screen of your digital photo frame.
 - **Adjust orientation**: Rotate images based on EXIF `Orientation`.
-- **Overlay shooting datetime**: Overlay EXIF `DateTimeOriginal`.
-- **Convert smart**: Detect new or updated images in src directory recursively, and convert those into dst directory.
+- **Overlay the date and time taken**: Overlay EXIF `DateTimeOriginal`.
+- **Convert only what's needed**: Recursively detect new or updated images in the source directory and convert them into the destination directory.
 
-'gaaqoo' was named after 'gaku' which means 'frame' in Japanese.
+'gaaqoo' is named after 'gaku', which means 'frame' in Japanese.
 
 ----------
 
-# Install
-[![PyPI version](https://badge.fury.io/py/gaaqoo.svg)](https://badge.fury.io/py/gaaqoo)
+# Installation
+[![PyPI version](https://img.shields.io/pypi/v/gaaqoo)](https://pypi.org/project/gaaqoo/)
 ```shell
 $ pip install gaaqoo
 ```
@@ -28,10 +28,10 @@ usage: gaaqoo [-h] [-V] [-f FILE.yml]
 
 Convert images into ones suitable for digital photo frames.
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -V, --version         show program's version number and exit
-  -f FILE.yml, --config FILE.yml
+  -f, --config FILE.yml
                         config YAML file (default:
                         ~/.config/gaaqoo/default.yml)
 $
@@ -41,7 +41,7 @@ $
 # Config (YAML)
 
 ~/.config/gaaqoo/default.yml
-**(have to create by yourself for now.)**
+**(You need to create this file yourself for now.)**
 
 ```YAML
 # -*- coding: utf-8 -*-
@@ -49,13 +49,16 @@ $
 SRC_DIR: ~/Pictures/gaaqoo-src
 DST_DIR: ~/Pictures/gaaqoo-dst
 SUFFIX: ['.jpg', '.JPG', '.jpeg', '.JPEG']
-# exclude if filepath contains there
+# exclude if filepath contains any of these
 EXCLUDE: ['_EXCLUDE_', '_NG_']
 DST_IMG_SIZE: [800, 480]
 # FONT: /path/to/font.ttf
 FONT_SIZE: 30
 DATETIME_FORMAT: '%Y/%m/%d %H:%M'
 ```
+
+**Warning:** Use a dedicated directory for `DST_DIR`. On each run, gaaqoo
+deletes JPEG files there that have no matching source image.
 
 `FONT` is optional. Without this setting, the bundled Noto Sans is used.
 To use another TrueType font, set `FONT` to its file path.
@@ -68,12 +71,12 @@ empty destination directory.
 
 
 # Example
-[Nagoya Castle](http://www.nagoyajo.city.nagoya.jp/13_english/index.html) :-)
+[Nagoya Castle](https://www.nagoyajo.city.nagoya.jp/en/) :-)
 
 ||image|width x height|orientation|
 |:--:|:--:|:--:|:--:|
 |**src**|<img width="800px" src="https://github.com/uraxy/uraxy.github.io/blob/master/gaaqoo/examples/src/example01-Orientation-stripped-for-docs.jpg?raw=true"/>|4320x3240|[EXIF] Orientation=6 (Rotate 90 CW)|
-|**dst**|<img width="180px" src="https://github.com/uraxy/uraxy.github.io/blob/master/gaaqoo/examples/dst/example01-Orientation-6.jpg.gaaqoo_f6e4f547.jpg?raw=true"/>|360x480 (fits for 800x480)|Horizontal (normal)|
+|**dst**|<img width="180px" src="https://github.com/uraxy/uraxy.github.io/blob/master/gaaqoo/examples/dst/example01-Orientation-6.jpg.gaaqoo_f6e4f547.jpg?raw=true"/>|360x480 (fits within 800x480)|Horizontal (normal)|
 
 
 # License
@@ -102,7 +105,7 @@ $ uv run pytest
 - [exif-orientation-examples](https://github.com/recurser/exif-orientation-examples)
 
 
-## Image rotation based on EXIF orientation when tools show it
+## How image viewers handle EXIF orientation
 Without rotation, so suitable for debugging:
 - `display` (ImageMagick)
 
@@ -113,12 +116,12 @@ With rotation:
 
 
 ## EXIF tools
-- [ExifTool](http://www.sno.phy.queensu.ca/~phil/exiftool/install.html)
+- [ExifTool](https://exiftool.org/install.html)
     - `exiftool example.jpg`
-- [jhead](http://www.sentex.net/~mwandel/jhead/):
+- [jhead](https://www.sentex.ca/~mwandel/jhead/):
     - `jhead example.jpg`
     - `jhead -autorot example.jpg`
-- [Exiv2](http://www.exiv2.org/): `exiv2 -pv example.jpg`
+- [Exiv2](https://exiv2.org/): `exiv2 -pv example.jpg`
 
 ```shell
 $ jhead -autorot example.jpg
